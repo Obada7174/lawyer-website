@@ -1,36 +1,234 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Modern Lawyer Website
 
-## Getting Started
+A stunning, fully responsive law firm website built with Next.js 15, TypeScript, TailwindCSS v4, and Framer Motion. Features advanced animations, Arabic/English bilingual support with RTL, and a modern design system.
 
-First, run the development server:
+## ✨ Features
 
+### 🎨 Design & UX
+- **Modern Design System**: Professional color palette with gradients, custom shadows, and consistent spacing
+- **Advanced Animations**: Framer Motion powered scroll-triggered, staggered, and smooth transitions
+- **Fully Responsive**: Mobile-first design optimized for all screen sizes (mobile, tablet, desktop)
+- **Glass Morphism**: Modern glass effects with backdrop blur
+- **Custom Scrollbar**: Styled scrollbars matching the design system
+- **Dark Mode Support**: Automatic dark mode based on system preferences
+
+### 🌐 Internationalization
+- **Bilingual Support**: Complete English and Arabic translations
+- **RTL Support**: Full Right-to-Left layout support for Arabic
+- **Language Switcher**: Seamless language switching with persistent preferences
+- **Localized Content**: All UI elements, forms, and sections fully translated
+
+### 🧩 Components
+
+#### UI Components
+- **Button**: Multiple variants (primary, secondary, outline, ghost) with loading states and animations
+- **Input**: Animated text inputs with validation states
+- **Textarea**: Multi-line text input with animations
+- **Card**: Reusable card component with hover effects
+
+#### Sections
+1. **Hero**: Eye-catching hero section with animated background, gradient text, and CTAs
+2. **Services**: 6 service cards with icons and smooth animations (Corporate Law, Civil Litigation, Family Law, Real Estate, Criminal Defense, Immigration)
+3. **About**: Company info with animated statistics and visual elements
+4. **Testimonials**: Creative Bento Grid layout with client reviews and star ratings
+5. **Contact**: Comprehensive contact form with validation, contact info cards, and map placeholder
+6. **Footer**: Multi-column footer with social links, newsletter signup, and navigation
+
+#### Navigation
+- Sticky navigation with glass effect on scroll
+- Mobile-responsive hamburger menu
+- Smooth scroll to sections
+- Language toggle
+
+### 🎯 Key Highlights
+
+- **100% TypeScript**: Type-safe codebase
+- **Modern Stack**: Next.js 15 with App Router and Turbopack
+- **Performance Optimized**: Static generation, optimized animations
+- **Accessibility**: WCAG compliant forms and navigation
+- **SEO Ready**: Comprehensive metadata and OpenGraph support
+- **Form Validation**: Client-side validation with error messages
+
+## 🚀 Getting Started
+
+### Prerequisites
+- Node.js 18+
+- npm or yarn
+
+### Installation
+
+1. Clone the repository:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone <repository-url>
+cd lawyer-website
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Install dependencies:
+```bash
+npm install
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. Run the development server:
+```bash
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+4. Open [http://localhost:3000](http://localhost:3000) in your browser
 
-## Learn More
+### Build for Production
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run build
+npm start
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 📁 Project Structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+lawyer-website/
+├── src/
+│   ├── app/
+│   │   ├── layout.tsx          # Root layout with I18n provider
+│   │   ├── page.tsx            # Main page component
+│   │   └── globals.css         # Global styles and design system
+│   ├── components/
+│   │   ├── ui/
+│   │   │   ├── Button.tsx      # Reusable button component
+│   │   │   ├── Input.tsx       # Form input component
+│   │   │   ├── Textarea.tsx    # Textarea component
+│   │   │   └── Card.tsx        # Card component
+│   │   ├── sections/
+│   │   │   ├── Hero.tsx        # Hero section
+│   │   │   ├── Services.tsx    # Services section
+│   │   │   ├── About.tsx       # About section
+│   │   │   ├── Testimonials.tsx # Testimonials section
+│   │   │   └── Contact.tsx     # Contact section
+│   │   ├── Navigation.tsx      # Main navigation
+│   │   └── Footer.tsx          # Footer component
+│   └── i18n/
+│       ├── context.tsx         # I18n context and provider
+│       └── translations/
+│           ├── en.json         # English translations
+│           └── ar.json         # Arabic translations
+├── package.json
+├── tsconfig.json
+├── next.config.ts
+└── README.md
+```
 
-## Deploy on Vercel
+## 🎨 Design System
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Colors
+- **Primary**: Blue (#2563eb → #1e40af)
+- **Secondary**: Amber (#f59e0b)
+- **Accent**: Purple (#8b5cf6)
+- **Muted**: Slate (#64748b)
+- **Gradients**: Dynamic gradients for visual appeal
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Typography
+- **Sans**: Geist Sans (modern, clean)
+- **Mono**: Geist Mono (code blocks)
+
+### Animations
+- **Scroll-triggered**: Content reveals on scroll
+- **Staggered**: Sequential animation delays
+- **Hover effects**: Interactive micro-animations
+- **Page load**: Smooth entry animations
+
+## 🌍 Translations
+
+Translations are stored in `src/i18n/translations/`:
+- `en.json` - English content
+- `ar.json` - Arabic content
+
+To add new translations:
+1. Add keys to both translation files
+2. Use the `useI18n()` hook to access translations
+3. Reference using `t.section.key`
+
+Example:
+```tsx
+const { t } = useI18n();
+<h1>{t.hero.title}</h1>
+```
+
+## 📱 Responsive Breakpoints
+
+- **Mobile**: < 640px
+- **Tablet**: 640px - 1024px
+- **Desktop**: > 1024px
+
+## 🎭 Animation Examples
+
+All animations use Framer Motion for smooth, performant effects:
+
+- **Fade in on scroll**: Components appear as you scroll
+- **Stagger children**: Sequential animation of grid items
+- **Hover animations**: Scale, rotate, and color transitions
+- **Page transitions**: Smooth navigation between sections
+
+## 🛠️ Tech Stack
+
+- **Framework**: Next.js 15.5.4
+- **Language**: TypeScript
+- **Styling**: TailwindCSS v4
+- **Animations**: Framer Motion
+- **Font**: Geist Sans & Geist Mono
+- **Build Tool**: Turbopack
+
+## 📝 Customization
+
+### Update Company Information
+
+Edit translation files in `src/i18n/translations/`:
+- Company name, tagline, contact details
+- Service descriptions
+- Testimonials
+- Footer content
+
+### Modify Design System
+
+Edit `src/app/globals.css`:
+- Color variables
+- Shadow definitions
+- Border radius
+- Custom animations
+
+### Add New Sections
+
+1. Create component in `src/components/sections/`
+2. Import and add to `src/app/page.tsx`
+3. Add navigation link if needed
+4. Update translations
+
+## 🔧 Development Commands
+
+```bash
+# Development server
+npm run dev
+
+# Production build
+npm run build
+
+# Start production server
+npm start
+
+# Lint code
+npm run lint
+```
+
+## 📄 License
+
+This project is open source and available under the MIT License.
+
+## 🤝 Contributing
+
+Contributions, issues, and feature requests are welcome!
+
+## 📧 Contact
+
+For questions or support, please contact us through the website's contact form.
+
+---
+
+Built with ❤️ using Next.js and modern web technologies.
